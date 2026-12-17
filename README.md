@@ -80,6 +80,16 @@ Log in at http://127.0.0.1:8000/admin with the account you created.
 
 Hidden studies are listed under **Hidden Studies** in the menu.
 
+### The gene network
+
+The **Network** page draws the genes with findings, joined by their [STRING](https://string-db.org/) protein interactions. It needs the interactions imported first:
+
+```
+python manage.py import_molecule_data string
+```
+
+This asks STRING's API about the genes that have findings (a few requests, about ten seconds), and replaces the stored interactions. Run it again after adding studies, so new genes get their interactions. Genes STRING has no protein for, mostly microRNAs and other non-coding genes, are listed at the end and left out of the network.
+
 ## Running the tests
 
 ```
@@ -102,4 +112,6 @@ The `Procfile` runs the site with gunicorn and applies migrations and collects s
 
 ## Data sources
 
-Gene names and symbols come from the [HGNC](https://www.genenames.org/) database.
+Gene names and symbols come from the [HGNC](https://www.genenames.org/) database. Protein interactions come from [STRING](https://string-db.org/) (CC BY 4.0).
+
+The network page uses [sigma.js](https://www.sigmajs.org/) and [graphology](https://graphology.github.io/), vendored in `sickgenes/static/sickgenes/vendor/` with their MIT licences.

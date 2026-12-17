@@ -87,6 +87,11 @@
 
                     <dt>Google Scholar</dt>
                     <dd><a href="{{ scholar_url }}" title="{{ literature_query }}" target="_blank" rel="noopener noreferrer">{{ gene.symbol }}{% if literature_label %} and {{ literature_label }}{% endif %}</a></dd>
+
+                    {% if studies_data %}
+                        <dt>Network</dt>
+                        <dd><a href="{% url 'sickgenes:gene_network' %}?min_studies=1&amp;gene={{ gene.symbol|urlencode }}">{{ gene.symbol }} and its STRING interactions</a></dd>
+                    {% endif %}
                 </dl>
 
                 <hr>

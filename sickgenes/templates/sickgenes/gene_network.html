@@ -1,0 +1,100 @@
+{% extends 'sickgenes/base.html' %}
+{% load static %}
+
+{% block title %}Gene Network{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Gene Network</h1>
+<p class="page-subtitle">
+    Genes found in the studies, connected by their known and predicted protein interactions from
+    <a href="https://string-db.org/" target="_blank" rel="noopener noreferrer">STRING</a>.
+    The more studies found a gene, the larger its circle.
+</p>
+
+<form method="get" class="row g-2 align-items-end mb-3 network-filters" id="network-filters">
+    <div class="col-12 col-md-auto">
+        <label for="{{ form.phenotype.id_for_label }}" class="form-label">Phenotype</label>
+        {{ form.phenotype }}
+    </div>
+    <div class="col-6 col-md-auto">
+        <label for="{{ form.min_studies.id_for_label }}" class="form-label">{{ form.min_studies.label }}</label>
+        <div class="input-group">
+            {{ form.min_studies }}
+            <span class="input-group-text">studies</span>
+        </div>
+    </div>
+    <div class="col-6 col-md-auto">
+        <label for="{{ form.min_score.id_for_label }}" class="form-label">{{ form.min_score.label }}</label>
+        {{ form.min_score }}
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Show</button>
+    </div>
+    <div class="col-12 col-md-auto ms-md-auto">
+        <label for="network-search" class="form-label">Find a gene</label>
+        <input type="search" id="network-search" class="form-control" list="network-gene-symbols"
+               placeholder="e.g. IL6" autocomplete="off" disabled>
+        <datalist id="network-gene-symbols"></datalist>
+    </div>
+</form>
+
+{% if form.errors %}
+    <div class="alert alert-warning">{{ form.errors }}</div>
+{% endif %}
+
+<div class="network-layout">
+    <div class="network-stage">
+        <div id="network-graph" class="network-graph"
+             data-url="{% url 'sickgenes:gene_network_data' %}"
+             data-gene-url="{% url 'sickgenes:gene_detail' hgnc_symbol='GENE' %}"
+             data-selected="{{ selected_gene }}"></div>
+
+        <div class="network-overlay network-status" id="network-status" role="status">Loading the network…</div>
+
+        <div class="network-overlay network-controls btn-group-vertical" role="group" aria-label="Zoom">
+            <button type="button" class="btn btn-light btn-sm" id="network-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+            <button type="button" class="btn btn-light btn-sm" id="network-zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="btn btn-light btn-sm" id="network-zoom-reset" title="Fit the whole network" aria-label="Fit the whole network">&#x2922;</button>
+        </div>
+
+        <div class="network-overlay network-legend" aria-hidden="true">
+            <div class="network-legend-title">Studies</div>
+            <div class="network-legend-items" id="network-legend"></div>
+        </div>
+    </div>
+
+    <aside class="network-panel" id="network-panel" aria-live="polite">
+        <p class="text-secondary mb-2" id="network-summary"></p>
+        <div id="network-details">
+            <p class="text-secondary small mb-0">
+                Hover over a gene to see its interaction partners; click it for details.
+                Scroll or pinch to zoom, drag the background to move around, and drag a gene to move it.
+            </p>
+        </div>
+        <label class="form-check small mt-3">
+            <input type="checkbox" class="form-check-input" id="network-show-unconnected">
+            <span class="form-check-label">Show genes with no interactions</span>
+        </label>
+    </aside>
+</div>
+
+<p class="small text-secondary mt-3">
+    Interactions are STRING's combined scores{% if string_import.string_version %} (version {{ string_import.string_version }}{% if string_import.imported_at %}, imported {{ string_import.imported_at|date:"j M Y" }}{% endif %}){% endif %}.
+    They include experimental, database, text-mining and predicted associations, so a line doesn't mean the
+    proteins are known to bind.
+    {% if string_import.unmapped_symbols %}
+        {{ string_import.unmapped_symbols|length }} genes with findings, mostly microRNAs and other non-coding genes,
+        have no STRING protein and are not shown.
+    {% endif %}
+    {% if not string_import.imported_at %}
+        <strong>No interactions have been imported yet</strong>: run <code>python manage.py import_molecule_data string</code>.
+    {% endif %}
+</p>
+
+<script src="{% static 'sickgenes/vendor/graphology-0.26.0.umd.min.js' %}"></script>
+<script src="{% static 'sickgenes/vendor/graphology-library-0.8.0.min.js' %}"></script>
+<script src="{% static 'sickgenes/vendor/sigma-4.1.1.min.js' %}"></script>
+<script src="{% static 'sickgenes/gene_network.js' %}"></script>
+
+{% endblock %}

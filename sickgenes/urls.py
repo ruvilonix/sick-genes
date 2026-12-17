@@ -22,6 +22,8 @@ urlpatterns = [
 
     path('genes/', views.gene_list, name='gene_list'),
     path('gene/<str:hgnc_symbol>/', views.gene_detail, name='gene_detail'),
+    path('network/', views.gene_network, name='gene_network'),
+    path('network/data.json', views.gene_network_data, name='gene_network_data'),
     path('search/identify/gene/', views.identify_molecules, name='identify_molecules'),
 
     path('manage/add_study/', views.add_study, name="add_study"),

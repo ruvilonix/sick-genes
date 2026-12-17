@@ -1,7 +1,7 @@
 import os
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
-from sickgenes.importers import update_hgnc_data
+from sickgenes.importers import update_hgnc_data, update_string_data
 
 BASE_DIR = settings.BASE_DIR
 
@@ -12,14 +12,13 @@ HGNC_DATA_PATHS = [
 
 
 class Command(BaseCommand):
-    help = 'Imports gene data from HGNC'
+    help = 'Imports gene data from HGNC, or STRING interactions between genes with findings'
 
     def add_arguments(self, parser):
         parser.add_argument(
             'database', 
             type=str, 
-            # Only HGNC is left; the argument stays so existing commands keep working
-            choices=['hgnc'],
+            choices=['hgnc', 'string'],
             help="Which database to import from"
         )
         
@@ -30,6 +29,15 @@ class Command(BaseCommand):
            )
 
     def handle(self, *args, **kwargs):
+        if kwargs['database'] == 'string':
+            if kwargs['test']:
+                raise CommandError('There is no test data for STRING.')
+            result = update_string_data(self.stdout)
+            self.stdout.write(self.style.SUCCESS('STRING interactions imported.'))
+            for line in result.report_lines():
+                self.stdout.write(line)
+            return
+
         if kwargs['test']:
             data_path = os.path.join(BASE_DIR, 'sample_data/sample_hgnc.json')
             if not os.path.exists(data_path):

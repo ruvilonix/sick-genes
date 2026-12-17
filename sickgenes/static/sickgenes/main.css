@@ -302,3 +302,109 @@ footer a:hover {
 .recent-studies {
     max-width: 48rem;
 }
+
+/* Gene network page */
+.network-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: 1rem;
+}
+
+@media (max-width: 991.98px) {
+    .network-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.network-stage {
+    position: relative;
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+}
+
+.network-graph {
+    width: 100%;
+    height: min(75vh, 50rem);
+    min-height: 24rem;
+}
+
+.network-overlay {
+    position: absolute;
+    z-index: 1;
+}
+
+.network-status {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 80%;
+    padding: 0.5rem 1rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--bs-secondary-color);
+    text-align: center;
+    pointer-events: none;
+}
+
+.network-controls {
+    top: 0.75rem;
+    right: 0.75rem;
+}
+
+.network-controls .btn {
+    width: 2rem;
+    border: 1px solid var(--bs-border-color);
+    line-height: 1.2;
+}
+
+.network-legend {
+    bottom: 0.75rem;
+    left: 0.75rem;
+    padding: 0.4rem 0.6rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--bs-border-color);
+    font-size: 0.8125rem;
+    color: var(--bs-secondary-color);
+    pointer-events: none;
+}
+
+.network-legend-title {
+    margin-bottom: 0.25rem;
+}
+
+.network-legend-items {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+
+.network-legend-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.network-legend-dot {
+    display: block;
+    border-radius: 50%;
+    background-color: var(--sg-brand);
+}
+
+.network-panel {
+    padding: 1rem;
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    align-self: start;
+    max-height: min(75vh, 50rem);
+    overflow-y: auto;
+}
+
+.network-gene-symbol {
+    font-family: var(--sg-serif);
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.network-partners li {
+    padding: 0.1rem 0;
+}

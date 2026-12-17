@@ -90,3 +90,34 @@ class SetNewestStudyVersionForm(forms.Form):
             self.fields['newest_version'].queryset = Study.objects.exclude(pk=study.pk).exclude(
                 newest_version__isnull=False,
                 ).order_by('title')
+
+class NetworkFilterForm(forms.Form):
+    """The filters on the gene network page. Missing values take their defaults."""
+    CONFIDENCE_CHOICES = [
+        (400, 'Medium (0.4)'),
+        (700, 'High (0.7)'),
+        (900, 'Highest (0.9)'),
+    ]
+    DEFAULTS = {'min_studies': 2, 'min_score': 700}
+
+    phenotype = GeneFilterForm.base_fields['phenotype']
+    min_studies = forms.IntegerField(
+        min_value=1,
+        max_value=50,
+        label='Found in at least',
+        widget=forms.NumberInput(attrs={'class': 'form-control'}),
+    )
+    min_score = forms.TypedChoiceField(
+        choices=CONFIDENCE_CHOICES,
+        coerce=int,
+        label='Interaction confidence',
+        widget=forms.Select(attrs={'class': 'form-select'}),
+    )
+
+    def __init__(self, data=None, *args, **kwargs):
+        if data is not None:
+            data = data.copy()
+            for name, value in self.DEFAULTS.items():
+                if not data.get(name):
+                    data[name] = value
+        super().__init__(data, *args, **kwargs)

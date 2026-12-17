@@ -21,6 +21,7 @@
                         <a class="nav-link{% if url_name == 'study_list' or url_name == 'study' %} active{% endif %}" href="{% url 'sickgenes:study_list' %}">Studies</a>
                         <a class="nav-link{% if url_name == 'identify_molecules' %} active{% endif %}" href="{% url 'sickgenes:identify_molecules' %}">Gene Search</a>
                         <a class="nav-link{% if url_name == 'gene_list' or url_name == 'gene_detail' %} active{% endif %}" href="{% url 'sickgenes:gene_list' %}">All Genes</a>
+                        <a class="nav-link{% if url_name == 'gene_network' %} active{% endif %}" href="{% url 'sickgenes:gene_network' %}">Network</a>
                         <a class="nav-link{% if url_name == 'about' %} active{% endif %}" href="{% url 'sickgenes:about' %}">About</a>
                         {% if request.user.is_staff %}
                             <a class="nav-link{% if url_name == 'add_study' %} active{% endif %}" href="{% url 'sickgenes:add_study' %}">Add Study</a>
