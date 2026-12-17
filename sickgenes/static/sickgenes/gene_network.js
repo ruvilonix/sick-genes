@@ -14,6 +14,7 @@
         faded: '#d5dce2',
         edge: '#c3ccd4',
         edgeFocus: '#5d7f99',
+        edgeAmongPartners: '#b3c0cb',
         label: '#1e2328',         // body text
     };
 
@@ -161,7 +162,12 @@
         if (!focused) return {};
         const [source, target] = graph.extremities(edge);
         if (source === focused.focus || target === focused.focus) {
-            return { color: COLORS.edgeFocus, zIndex: 1 };
+            return { color: COLORS.edgeFocus, zIndex: 2 };
+        }
+        // Keep the interactions among the partners themselves, so the
+        // neighbourhood's own structure shows, not just a star
+        if (focused.nodes.has(source) && focused.nodes.has(target)) {
+            return { color: COLORS.edgeAmongPartners, zIndex: 1 };
         }
         return { visibility: 'hidden' };
     }
